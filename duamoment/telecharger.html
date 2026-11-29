@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Télécharger DuaMoment</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // EN_VENTE : passer à true le jour où DuaMoment est en vente sur l'App Store (id 6839999825). Tant qu'il est à false,
+    // la page n'envoie nulle part et dit « Bientôt disponible » (pas de lien vers une fiche qui n'existe pas encore).
+    // Même mécanisme que /fawaid/telecharger.html : sur iPhone, départ vers l'app App Store avant même d'afficher la page
+    // (itms-apps), avec pt (jeton fournisseur du compte développeur) et ct (étiquette de campagne, ?ct=meta-fr).
+    window.DUAMOMENT_EN_VENTE = false;
+    (function () {
+      if (!window.DUAMOMENT_EN_VENTE) return;
+      var ua = navigator.userAgent || '';
+      if (!(/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) return;
+      var ct = (new URLSearchParams(location.search).get('ct') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+      window.DUAMOMENT_APPSTORE = 'https://apps.apple.com/app/id6839999825?pt=129739129&ct=' + (ct || 'site') + '&mt=8';
+      window.DUAMOMENT_PARTI = true;
+      location.href = window.DUAMOMENT_APPSTORE.replace(/^https:/, 'itms-apps:');
+    })();
+  </script>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    @font-face { font-family: "Readex Pro"; src: url("fonts/readex-pro-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+    @font-face { font-family: "Readex Pro"; src: url("fonts/readex-pro-400.woff2") format("woff2"); font-weight: 300 500; font-display: swap; }
+    html, body { margin: 0; min-height: 100%; background: #fff; color: #0F2A33; font-family: "Readex Pro", system-ui, -apple-system, sans-serif; }
+    body { display: grid; place-items: center; text-align: center; padding: 24px 16px; box-sizing: border-box; min-height: 100vh; }
+    img { width: 88px; height: 88px; border-radius: 21px; box-shadow: 0 12px 34px rgba(14, 91, 120, 0.25); }
+    h1 { font-size: 30px; font-weight: 700; margin: 18px 0 6px; }
+    p { margin: 0 0 26px; color: #4D6670; }
+    .liens { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .liens a { display: block; min-width: 220px; padding: 14px 20px; border-radius: 999px; background: linear-gradient(135deg, #2DBA82, #0E5B78); color: #fff; font-weight: 700; text-decoration: none; }
+    .liens span { color: #0E5B78; font-weight: 700; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div>
+    <img src="images/icone.webp" alt="">
+    <h1 id="titre">DuaMoment</h1>
+    <p id="texte">La bonne doua, au bon moment.</p>
+    <div class="liens">
+      <a id="ios" href="https://apps.apple.com/app/id6839999825" hidden>App Store</a>
+      <a id="android" href="https://play.google.com/store/apps/details?id=app.duamoment" hidden>Google Play</a>
+      <span id="bientot">Bientôt disponible</span>
+    </div>
+  </div>
+  <script>
+    // ANDROID : passer à true quand l'app sera publiée sur Google Play (package app.duamoment).
+    var ANDROID = false;
+    (function () {
+      var EN_VENTE = window.DUAMOMENT_EN_VENTE;
+      var q = new URLSearchParams(location.search);
+      var ct = (q.get('ct') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+      var appStore = 'https://apps.apple.com/app/id6839999825?pt=129739129&ct=' + (ct || 'site') + '&mt=8';
+      var utm = [];
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+        if (q.get(k)) utm.push(k + '=' + encodeURIComponent(q.get(k)));
+      });
+      var play = 'https://play.google.com/store/apps/details?id=app.duamoment';
+      if (utm.length) play += '&referrer=' + encodeURIComponent(utm.join('&'));
+      document.getElementById('ios').href = appStore;
+      document.getElementById('android').href = play;
+      if (EN_VENTE) document.getElementById('ios').hidden = false;
+      if (ANDROID) document.getElementById('android').hidden = false;
+      if (EN_VENTE || ANDROID) document.getElementById('bientot').hidden = true;
+
+      var textes = {
+        en: ['DuaMoment', 'The right dua, at the right moment.', 'Coming soon'],
+        tr: ['DuaMoment', 'Doğru dua, doğru anda.', 'Yakında'],
+        ar: ['DuaMoment', 'الدعاء المناسب في الوقت المناسب.', 'قريبًا']
+      };
+      var langue = (navigator.language || 'fr').slice(0, 2);
+      if (textes[langue]) {
+        document.documentElement.lang = langue;
+        if (langue === 'ar') document.documentElement.dir = 'rtl';
+        document.getElementById('titre').textContent = textes[langue][0];
+        document.getElementById('texte').textContent = textes[langue][1];
+        document.getElementById('bientot').textContent = textes[langue][2];
+      }
+
+      var ua = navigator.userAgent || '';
+      if (EN_VENTE && (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) {
+        // Navigateurs intégrés (Instagram, Facebook, TikTok) : itms-apps ouvre directement l'app App Store (lancé dans
+        // <head>) ; si rien ne s'ouvre en 1,5 s, on passe au lien web.
+        var secours = setTimeout(function () { location.replace(appStore); }, 1500);
+        document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(secours); });
+        window.addEventListener('pagehide', function () { clearTimeout(secours); });
+        if (!window.DUAMOMENT_PARTI) location.href = appStore.replace(/^https:/, 'itms-apps:');
+      }
+      else if (ANDROID && /android/i.test(ua)) location.replace(play);
+    })();
+  </script>
+</body>
+</html>
