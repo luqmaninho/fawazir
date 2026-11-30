@@ -1,7 +1,12 @@
 /* Pages de DuaMoment (accueil, confidentialité, aide) : fond blanc, dégradé émeraude vers pétrole, comme l'app.
-   Police de l'app (Readex Pro) hébergée ici, réduite aux caractères latins : aucune requête vers un autre site. */
+   Police de l'app (Readex Pro) hébergée ici, en sous-ensembles (latin, latin étendu pour le turc, arabe) : aucune requête vers un autre site. */
 @font-face { font-family: "Readex Pro"; src: url("fonts/readex-pro-400.woff2") format("woff2"); font-weight: 300 500; font-display: swap; }
 @font-face { font-family: "Readex Pro"; src: url("fonts/readex-pro-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+/* Turc et arabe (30/11/2026) : sous-ensembles chargés seulement si la page en contient */
+@font-face { font-family: "Readex Pro"; src: url("fonts/readex-pro-400-ext.woff2") format("woff2"); font-weight: 300 500; font-display: swap; unicode-range: U+0100-024F, U+0300-036F, U+1E00-1EFF; }
+@font-face { font-family: "Readex Pro"; src: url("fonts/readex-pro-700-ext.woff2") format("woff2"); font-weight: 600 900; font-display: swap; unicode-range: U+0100-024F, U+0300-036F, U+1E00-1EFF; }
+@font-face { font-family: "Readex Pro"; src: url("fonts/readex-pro-400-ar.woff2") format("woff2"); font-weight: 300 500; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+@font-face { font-family: "Readex Pro"; src: url("fonts/readex-pro-700-ar.woff2") format("woff2"); font-weight: 600 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
 :root {
   --emeraude: #2DBA82;
   --petrole: #0E5B78;
@@ -103,3 +108,12 @@ a:focus-visible { outline: 2px solid var(--emeraude); outline-offset: 3px; borde
   .jour { padding: 10px; }
   .jour .plan { height: 120px; }
 }
+
+/* Choix de la langue, en bas de chaque page (30/11/2026) */
+.langues { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin-top: 14px; font-size: 14px; }
+.langues a { color: var(--doux); text-decoration: none; }
+.langues a[aria-current="page"] { color: var(--petrole); font-weight: 700; }
+
+/* Arabe (dir="rtl") : les rares côtés écrits en dur */
+[dir="rtl"] ul { padding-left: 0; padding-right: 22px; }
+@media (min-width: 821px) { [dir="rtl"] .deux h2 { text-align: right; } }

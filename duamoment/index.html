@@ -2,6 +2,18 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <script>
+    // Première visite sans choix : la page dans la langue du navigateur (anglais si ni français, ni turc, ni arabe).
+    // Le choix fait en bas de page est gardé (duamoment.langue) ; ?fr force le français.
+    (function () {
+      try {
+        if (location.search.indexOf('fr') > -1) { localStorage.setItem('duamoment.langue', 'fr'); return; }
+        var l = localStorage.getItem('duamoment.langue') || (navigator.language || 'fr').slice(0, 2).toLowerCase();
+        if (l === 'fr') return;
+        location.replace('/duamoment/' + ({ tr: 'tr', ar: 'ar' }[l] || 'en') + '/' + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>DuaMoment : la bonne doua, au bon moment</title>
   <meta name="description" content="DuaMoment t’apporte la doua de ce que tu vis : en sortant de chez toi, en voiture, quand il pleut, au réveil. Chaque doua avec sa source.">
@@ -16,6 +28,11 @@
   <meta property="og:locale" content="fr_FR">
   <link rel="preload" href="fonts/readex-pro-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="alternate" hreflang="fr" href="https://playfawazir.com/duamoment/">
+  <link rel="alternate" hreflang="en" href="https://playfawazir.com/duamoment/en/">
+  <link rel="alternate" hreflang="tr" href="https://playfawazir.com/duamoment/tr/">
+  <link rel="alternate" hreflang="ar" href="https://playfawazir.com/duamoment/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://playfawazir.com/duamoment/en/">
 </head>
 <body class="accueil">
   <div class="large">
@@ -120,7 +137,9 @@
         <a href="mailto:contact@playfawazir.com">contact@playfawazir.com</a>
       </nav>
       <small>© 2026 DuaMoment</small>
+      <nav class="langues" aria-label="Langue"><a href="/duamoment/" hreflang="fr" lang="fr" aria-current="page">Français</a><a href="/duamoment/en/" hreflang="en" lang="en">English</a><a href="/duamoment/tr/" hreflang="tr" lang="tr">Türkçe</a><a href="/duamoment/ar/" hreflang="ar" lang="ar">العربية</a></nav>
     </div>
   </footer>
+  <script src="langue.js"></script>
 </body>
 </html>
